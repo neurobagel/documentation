@@ -174,9 +174,10 @@ which can then be provided as input to the `bids` command below.
 
 ### Generate graph-ready data (JSONLD files)
 
-<!-- TODO: Confirm version number -->
+<!-- TODO: Confirm version number, and maybe link to release notes once ready -->
 !!! info "Changed in v0.12.0"
-    Prior to v0.12.0, the Neurobagel CLI used separate commands for generating JSONLD files from phenotypic, imaging, and derivative data.
+    Prior to v0.12.0, the Neurobagel CLI used separate commands for generating JSONLD files from phenotypic, imaging, and derivative data,
+    and a few command options had different names.
     We recommend upgrading to the latest version before generating new JSONLD files.
 
 The `create` command creates a JSONLD file representing harmonized subject-level data for a dataset that can be uploaded to a Neurobagel graph store.
