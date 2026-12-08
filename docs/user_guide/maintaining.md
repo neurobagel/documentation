@@ -118,10 +118,10 @@ Here are some other common scenarios where you might need to update the data in 
 ### Following a change in my _dataset_
 
 For a dataset still undergoing data collection or processing,
-you may need to update the Neurobagel annotations and/or JSONLD data for the dataset
+you may need to update its Neurobagel annotations and/or JSONLD data
 to add new subjects, data types, or to correct mistakes in prior data versions.
 
-For any of the below types of changes, you will need to regenerate a `.jsonld` file for the dataset to reflects the change.
+For any of the changes below, you will need to regenerate a dataset's `.jsonld` file.
 
 #### If the phenotypic (tabular) data have changed
 
