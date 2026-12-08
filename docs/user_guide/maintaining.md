@@ -5,9 +5,9 @@ there are some recurring tasks you may have to do to keep it operating correctly
 
 ### Updating the Neurobagel Docker images
 
-We are continuously improving Neurobagel tools and services,
-so you may want to update your Neurobagel node to the latest version to benefit from new features and bug fixes.
-We always publish our tools as [Docker images on Docker Hub](https://hub.docker.com/u/neurobagel).
+We are continuously improving Neurobagel tools
+and recommend upgrading your Neurobagel node to the latest versions to benefit from new features and bug fixes.
+Neurobagel tools are published as [Docker images on Docker Hub](https://hub.docker.com/u/neurobagel).
 
 Each Docker image has a [semantic version](https://semver.org/) tag (vX.Y.Z), and also two rolling tags:
 
@@ -77,16 +77,16 @@ docker compose up -d
 ## Updating the data in your graph
 
 The Neurobagel deployment recipe launches a dedicated graph database that stores the datasets for a single node.
-The data in this graph database is loaded from the path specified in the
+The data in this graph database is loaded from the path specified by the
 [`LOCAL_GRAPH_DATA` environment variable](environment_variables.md#local_graph_data),
 and can be changed at any time.
 
-By default, the graph database will only contain an [example dataset called `BIDS synthetic`](https://github.com/neurobagel/recipes/blob/main/data/example_synthetic_pheno-bids-derivatives.jsonld).
+By default, the graph database contains an [example dataset called `BIDS synthetic`](https://github.com/neurobagel/recipes/blob/main/data/example_synthetic_pheno-bids-derivatives.jsonld).
 
-If you have followed the [initial setup](getting_started.md) for deploying a Neurobagel node from our Docker Compose recipe,
-replacing the existing data in your graph database with your own data (or updated data) is a straightforward process.
+If you have followed the [quickstart](getting_started.md) or [production deployment](production_deployment.md#node) guides for deploying a Neurobagel node from our Docker Compose recipes,
+you can easily replace the existing data in your graph database with your own data (or updated data).
 
-Once you have generated or updated the JSONLD files you want to upload, to update the data in your graph:
+Once you have [generated the JSONLD files](cli.md) you wish to add, follow these steps to update your graph:
 
 1. Shut down the Neurobagel node, if it is already running
 
@@ -94,12 +94,15 @@ Once you have generated or updated the JSONLD files you want to upload, to updat
     docker compose down
     ```
 
-2. Update the data files in the directory specified by the `LOCAL_GRAPH_DATA` variable in `.env`, or simply change the path to a directory containing your JSONLD files.
+2. Add your JSONLD files to the directory specified by the `LOCAL_GRAPH_DATA` variable, or simply change the path to the directory containing your JSONLD files.
+
 3. (Re)start the Neurobagel node
 
     ```bash
     docker compose up -d
     ```
+
+Similarly, you can remove JSONLD files from the `LOCAL_GRAPH_DATA` directory to remove datasets from your graph database.
 
 !!! tip "For production deployments, you must specify the recipe filename"
 
@@ -114,40 +117,33 @@ Here are some other common scenarios where you might need to update the data in 
 
 ### Following a change in my _dataset_
 
-When using Neurobagel tools on a dataset that is still undergoing data collection,
-you may need to update the Neurobagel annotations and/or graph-ready data for the dataset
-when you want to add new subjects or measurements or to correct mistakes in prior data versions.
+For a dataset still undergoing data collection or processing,
+you may need to update the Neurobagel annotations and/or JSONLD data for the dataset
+to add new subjects, data types, or to correct mistakes in prior data versions.
 
-For any of the below types of changes, you will need to regenerate a graph-ready `.jsonld` file for the dataset which reflects the change.
+For any of the below types of changes, you will need to regenerate a `.jsonld` file for the dataset to reflects the change.
 
 #### If the phenotypic (tabular) data have changed
 
-If new variables have been added to the dataset such that there are new columns in the phenotypic TSV you previously annotated using Neurobagel's annotation tool, you will need to:
+If new variables have been added to the dataset (i.e., there are new columns in the phenotypic TSV you previously annotated):
 
-1. **Generate an updated data dictionary** by annotating the new variables in your TSV following the [annotation workflow](annotation_tool.md)
+1. Update your data dictionary by annotating the new variables in your TSV following the [annotation workflow](annotation_tool.md)
 
-2. **Generate a new graph-ready data file** for the dataset by [re-running the CLI](cli.md) on your updated TSV and data dictionary
+2. Generate a new JSONLD file for the dataset by [re-running the CLI `create` command](cli.md#generate-graph-ready-data-jsonld-files), using your updated phenotypic TSV and data dictionary
 
 #### If only the imaging data have changed
 
-If the BIDS data for a dataset have changed without changes in the corresponding phenotypic TSV (e.g., if new modalities or scans have been acquired for a subject), you have two options:
+If the BIDS data for a dataset have changed without changes in the corresponding phenotypic TSV (e.g., new modalities or scans have been acquired for existing subjects):
 
-- If you still have access to the dataset's phenotypic JSONLD generated from the `pheno` command of the `bagel-cli` (step 1),
-  you may choose to [rerun only the `bids` CLI command](cli.md) on the updated BIDS directory.
-  This will generate a new graph-ready data file with updated imaging metadata of subjects.
+1. Generate a new [BIDS metadata table](preparing_imaging_data.md) for the dataset
+2. Generate a new JSONLD file for the dataset by [re-running the CLI `create` command](cli.md#generate-graph-ready-data-jsonld-files), using your updated BIDS metadata table
 
-OR
-
-- [Rerun the CLI entirely (`pheno` and `bids` steps)](cli.md) to generate a new graph-ready data file for the dataset.
-
-_When in doubt, rerun both CLI commands._
-
-#### If only the subjects have changed
+#### If only the list of subjects has changed
 
 If subjects have been added to or removed from the dataset but the phenotypic TSV is otherwise unchanged
-(i.e., only new or removed rows, without changes to the available variables), you will need to:
+(i.e., only new or removed rows, without changes to the available variables):
 
-- **Generate a new graph-ready data file** for the dataset by [re-running the CLI](cli.md) (`pheno` and `bids` steps) on your updated TSV and existing data dictionary
+1. Generate a new JSONLD file for the dataset by [re-running the CLI `create` command](cli.md#generate-graph-ready-data-jsonld-files), using your updated phenotypic TSV and existing data dictionary
 
 ### Following a change in the _Neurobagel data model_
 
@@ -156,13 +152,12 @@ Breaking changes will be highlighted in the release notes.
 
 _If you have already created `.jsonld` files for a Neurobagel graph database_
 but want to update your graph data to the latest Neurobagel data model following such a change,
-you can easily do so by [rerunning the CLI](cli.md)
-on the existing data dictionaries and phenotypic TSVs for the dataset(s) in the graph.
-This will ensure that if you use the latest version of the Neurobagel CLI to process new datasets
-(i.e., generate new `.jsonld` files) for your database,
-the resulting data will not have conflicts with existing data in the graph.
+you can easily do so by [re-running the CLI](cli.md) for the dataset(s) in your graph.
+This will ensure that future datasets processed with the latest version of the Neurobagel CLI
+will not have conflicts with the existing data in your graph.
 
-Note that if upgrading to a newer version of the data model, **you should regenerate the `.jsonld` files for _all_ datasets in your existing graph**.
+!!! tip
+    When upgrading to a newer version of the data model, we recommend regenerating the `.jsonld` files for _all_ datasets in your existing graph.
 
 ### Re-uploading a modified dataset
 
