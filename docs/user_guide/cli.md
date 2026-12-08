@@ -373,3 +373,7 @@ To upgrade to the latest version of the data model:
    we recommend regenerating and [reuploading](maintaining.md#updating-the-data-in-your-graph)
    all existing `.jsonld` files in your database using the latest CLI version.
    This keeps the database internally consistent and avoids conflicts with dataset `.jsonld` files generated using older CLI versions.
+
+## Next steps
+
+The dataset `.jsonld` file(s) you have created using the CLI can now be [loaded into a Neurobagel node](production_deployment.md#add-data-to-the-node).
