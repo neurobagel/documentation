@@ -1,6 +1,6 @@
 # The Neurobagel Annotation Tool
 
-The Neurobagel annotation tool creates standardized,
+The Neurobagel annotation tool ([https://annotate.neurobagel.org](https://annotate.neurobagel.org)) creates standardized,
 machine-readable data dictionaries for tabular data using curated FAIR vocabularies.
 The tool helps to harmonize tabular research data and is compatible with BIDS datasets.
 
