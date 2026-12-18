@@ -1,2 +1,10 @@
-
 {% extends "base.html" %}
+
+{# TODO: Remove this announcement after the Arbutus holiday restrictions end (January 5, 2027). #}
+{# target/rel match what the open-in-new-tab plugin adds, so the dismissed state (a hash of this HTML) is remembered across pages. #}
+{% block announce %}
+⚠️ <strong>Holiday service notice:</strong> Some of Neurobagel's public services are hosted on the Arbutus cloud, which has holiday access restrictions from December 23, 2026 to January 5, 2027.
+As a result, some services may be temporarily unavailable (e.g., certain query portals may be inaccessible, or federated queries may return incomplete results).
+For real-time updates, see the <a href="https://discord.com/channels/1214735070875623444/1214959505025007656/1583562860250927215" target="_blank" rel="noopener">Arbutus status page</a>.
+We apologize for any inconvenience.
+{% endblock %}

@@ -11,3 +11,9 @@
   height: 1em;
   margin-left: 0.3em;
 }
+
+/* Announcement banner: white background with dark text */
+.md-banner {
+  background-color: #fff;
+  color: var(--md-default-fg-color);
+}

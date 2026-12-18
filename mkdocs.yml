@@ -3,6 +3,7 @@ theme:
   name: material
   custom_dir: docs/overrides
   features:
+  - announce.dismiss  # allow users to close the announcement banner
   - navigation.footer
   - navigation.tabs
   - navigation.tabs.sticky
@@ -111,3 +112,4 @@ extra_css:
 
 extra_javascript:
   - javascripts/home.js
+  - javascripts/announce.js
