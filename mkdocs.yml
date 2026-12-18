@@ -111,3 +111,4 @@ extra_css:
 
 extra_javascript:
   - javascripts/home.js
+  - javascripts/announce.js
